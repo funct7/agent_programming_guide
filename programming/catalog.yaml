@@ -103,6 +103,7 @@ rules_by_review_pass:
   - repeated.misplaced-helper-methods-on-caller
   - repeated.duplicating-existing-local-utility-apis
   - repeated.overusing-default-arguments
+  - repeated.swift-enum-accessor-guard-case
   - repeated.missing-bundle-for-non-main-asset-lookups
 rules:
 - id: core.domain-facts
@@ -613,6 +614,27 @@ rules:
     - init(
   tags: []
   source: repeated-mistakes.md#overusing-default-arguments
+- id: repeated.swift-enum-accessor-guard-case
+  tier: repeated-mistake
+  review_passes:
+  - repeated-check
+  summary: Use a switch expression for Swift enum accessors that map cases to values
+    instead of guard case or if case branching.
+  applies_when:
+    language: swift
+    constructs:
+    - enum
+    - associated-value
+    - computed-property
+    - guard
+    - if
+    - switch
+  mechanical_check:
+    search_terms:
+    - guard case
+    - if case
+  tags: []
+  source: repeated-mistakes.md#hiding-enum-accessor-cases-in-guard-or-if
 - id: repeated.missing-bundle-for-non-main-asset-lookups
   tier: repeated-mistake
   review_passes:

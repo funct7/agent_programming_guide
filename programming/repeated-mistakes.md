@@ -77,6 +77,22 @@ Default arguments should communicate a domain-meaningful default.
 
 Do not add defaults merely because a UI starts blank, a caller needs a fallback, or one construction site currently has a preferred initial value. If values are equally valid in the domain, require explicit arguments and keep any UI initial-state choice at the UI setup boundary.
 
+## Hiding Enum Accessor Cases In Guard Or If
+
+```yaml
+id: repeated.swift-enum-accessor-guard-case
+tier: repeated-mistake
+review_passes: [repeated-check]
+summary: Use a switch expression for Swift enum accessors that map cases to values instead of guard case or if case branching.
+applies_when:
+  language: swift
+  constructs: [enum, associated-value, computed-property, guard, if, switch]
+mechanical_check:
+  search_terms: ["guard case", "if case"]
+```
+
+When a computed accessor extracts an associated value for one enum case and returns another value, such as `nil`, for the remaining cases, use a `switch` expression that shows each outcome. If the switch is the accessor's only expression, omit `return`. Reserve `guard case` and `if case` for control flow where early exit or a conditional side effect is the point, rather than mapping enum cases to values.
+
 ## Missing Bundle For Non-Main Asset Lookups
 
 ```yaml
