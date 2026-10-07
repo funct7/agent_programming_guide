@@ -117,3 +117,18 @@ applies_when:
 When creating a value of one type from another type, prefer a static factory on the target type, such as `Target.from(source)`, over a computed property on the source type.
 
 Use a source member only when it reads semantically as behavior of the source. If conversion direction is unclear, put the API on the target type.
+
+## Avoid UI Tests
+
+```yaml
+id: preference.avoid-ui-tests
+tier: preference
+review_passes: [substantive]
+summary: Do not add automated tests for UI presentation or view-controller lifecycle behavior unless Josh explicitly requests them.
+applies_when:
+  constructs: [test, unit-test, UIKit, SwiftUI, view-controller, lifecycle]
+```
+
+Do not add automated tests whose subject is UIKit or SwiftUI presentation behavior, view hierarchy wiring, navigation, or view-controller lifecycle callbacks unless Josh explicitly requests UI test coverage.
+
+Prefer testing non-UI logic at its own boundary. Verify UI integration through focused build checks or manual smoke testing when appropriate, and state that the UI behavior was not covered by an automated test.

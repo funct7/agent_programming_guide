@@ -82,6 +82,7 @@ rules_by_review_pass:
   - preference.extension-locality
   - preference.ui-construction
   - preference.type-conversion-apis
+  - preference.avoid-ui-tests
   - convention.semantic-member-grouping
   - convention.data-holder-mutability
   - convention.observable-time-varying-values
@@ -499,6 +500,22 @@ rules:
     - extension
   tags: []
   source: preferences.md#type-conversion-apis
+- id: preference.avoid-ui-tests
+  tier: preference
+  review_passes:
+  - substantive
+  summary: Do not add automated tests for UI presentation or view-controller lifecycle
+    behavior unless Josh explicitly requests them.
+  applies_when:
+    constructs:
+    - test
+    - unit-test
+    - UIKit
+    - SwiftUI
+    - view-controller
+    - lifecycle
+  tags: []
+  source: preferences.md#avoid-ui-tests
 - id: repeated.swift-explicit-returns
   tier: repeated-mistake
   review_passes:
