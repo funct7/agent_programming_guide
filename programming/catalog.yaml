@@ -52,6 +52,7 @@ rules_by_review_pass:
   - swift.extension-body-cohesion
   - swift.explicit-existentials
   - swift.weak-versus-unowned
+  - swift.lazy-versus-late-initialization
   - swift.implicitly-unwrapped-optionals
   - swift.optional-presence-binding
   - swift.prefer-keypath-function-composition
@@ -92,6 +93,7 @@ rules_by_review_pass:
   - swift.returning-control-flow-expressions
   - swift.helper-method-placement
   - swift.weak-versus-unowned
+  - swift.lazy-versus-late-initialization
   - swift.implicitly-unwrapped-optionals
   - swift.local-constants
   - swift.empty-collection-transforms
@@ -1090,6 +1092,30 @@ rules:
     - UIKit
     - IBOutlet
   source: conventions/swift.md#weak-versus-unowned-references
+- id: swift.lazy-versus-late-initialization
+  tier: convention
+  review_passes:
+  - structural
+  - substantive
+  summary: Reserve lazy for intentional first-access initialization; use explicit
+    setup for required late-initialized values.
+  tags:
+  - swift-lang
+  related_rules:
+  - swift.implicitly-unwrapped-optionals
+  applies_when:
+    language: swift
+    constructs:
+    - initializer
+    - stored-property
+    - lazy-property
+    - late-initialization
+    - lifecycle
+  mechanical_check:
+    search_terms:
+    - lazy var
+    - lazy
+  source: conventions/swift.md#lazy-versus-late-initialization
 - id: swift.implicitly-unwrapped-optionals
   tier: convention
   review_passes:

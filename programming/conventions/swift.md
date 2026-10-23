@@ -325,6 +325,31 @@ Reserve `weak` for references whose lifecycle is genuinely uncertain, where the 
 
 UIKit outlet references owned by a view controller's loaded view hierarchy should generally be `unowned` implicitly unwrapped optionals, because the view hierarchy owns the views and the view controller should not treat connected outlets as independently disappearing.
 
+## Lazy Versus Late Initialization
+
+```yaml
+id: swift.lazy-versus-late-initialization
+tier: convention
+review_passes: [structural, substantive]
+summary: Reserve lazy for intentional first-access initialization; use explicit setup for required late-initialized values.
+tags: [swift-lang]
+related_rules: [swift.implicitly-unwrapped-optionals]
+applies_when:
+  language: swift
+  constructs: [initializer, stored-property, lazy-property, late-initialization, lifecycle]
+mechanical_check:
+  search_terms: ["lazy var", "lazy"]
+```
+
+Choose initialization timing by its intended semantics, not by which declaration is convenient.
+
+- Lazy initialization intentionally creates a value on first access. Use `lazy` when on-demand construction is part of the intended behavior.
+- Late initialization assigns a required value at an explicit setup point after object construction, once the necessary context or dependencies are available.
+
+Do not use `lazy` merely to work around construction order or to allow an initializer closure to capture `self`. If the value is required after setup, initialize it explicitly at that setup point. Capturing `self` is compatible with genuine lazy initialization, but is not by itself a reason to choose it.
+
+Initialization timing and required-value representation are separate decisions. The implicitly unwrapped optional convention governs how a required late-initialized value is represented; it does not determine whether initialization should be lazy or late.
+
 ## Implicitly Unwrapped Optionals
 
 ```yaml
