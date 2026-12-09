@@ -482,3 +482,22 @@ applies_when:
 ```
 
 Prefer a `where` clause when generic constraints obscure the type parameter list, especially with multiple parameters or several constraints. Keep parameter names easy to count and scan. Simple inline constraints are fine when the declaration remains clear. This is a readability preference, not a blanket rule against inline constraints.
+
+## Swift Testing
+
+```yaml
+id: swift.swift-testing
+tier: convention
+review_passes: [structural]
+summary: Use Swift Testing rather than XCTest for Swift unit tests.
+tags: [swift-lang]
+applies_when:
+  language: swift
+  constructs: [test, unit-test, test-suite, XCTest, XCTestCase, Swift-Testing]
+mechanical_check:
+  search_terms: ["import XCTest", "XCTestCase"]
+```
+
+When writing or substantially revising Swift unit tests, use Swift Testing rather than XCTest.
+
+This convention does not authorize migrating unrelated existing XCTest suites.

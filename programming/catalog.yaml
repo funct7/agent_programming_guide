@@ -58,6 +58,7 @@ rules_by_review_pass:
   - swift.optional-presence-binding
   - swift.prefer-keypath-function-composition
   - swift.readable-generic-parameter-lists
+  - swift.swift-testing
   - swiftui.button-hit-area
   - tca-sm.state-machine-file-organization
   - uikit.interface-builder-configuration
@@ -1240,6 +1241,27 @@ rules:
     - function-declaration
     - where-clause
   source: conventions/swift.md#readable-generic-parameter-lists
+- id: swift.swift-testing
+  tier: convention
+  review_passes:
+  - structural
+  summary: Use Swift Testing rather than XCTest for Swift unit tests.
+  tags:
+  - swift-lang
+  applies_when:
+    language: swift
+    constructs:
+    - test
+    - unit-test
+    - test-suite
+    - XCTest
+    - XCTestCase
+    - Swift-Testing
+  mechanical_check:
+    search_terms:
+    - import XCTest
+    - XCTestCase
+  source: conventions/swift.md#swift-testing
 - id: swiftui.button-hit-area
   tier: convention
   review_passes:
