@@ -71,6 +71,23 @@ public extension Photoshoot {
 extension Photoshoot.Availability : Equatable { }
 ```
 
+## Namespace-Only Types
+
+```yaml
+id: swift.namespace-only-types
+tier: convention
+review_passes: [structural]
+summary: Use case-less enums instead of structs or classes for types used only as namespaces.
+tags: [swift-lang, type]
+applies_when:
+  language: swift
+  constructs: [namespace, static-member, static-method, static-property, nested-type, struct, class, enum]
+```
+
+Use a case-less `enum` when a type exists only to group static members or nested types and has no meaningful instances. Do not use a `struct` or `class` solely as a namespace.
+
+This does not apply to types that model values, hold per-instance configuration or dependencies, or provide meaningful instance behavior.
+
 ## Public Concrete Type Construction
 
 ```yaml

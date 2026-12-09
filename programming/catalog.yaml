@@ -40,6 +40,7 @@ rules_by_review_pass:
   - javascript.prefer-arrow-functions
   - swift.synthesize-first
   - swift.type-definitions-minimal
+  - swift.namespace-only-types
   - swift.public-concrete-type-construction
   - swift.initializer-calls
   - swift.function-references
@@ -841,6 +842,27 @@ rules:
     - initializer
   tags: []
   source: conventions/swift.md#keep-type-definitions-minimal
+- id: swift.namespace-only-types
+  tier: convention
+  review_passes:
+  - structural
+  summary: Use case-less enums instead of structs or classes for types used only as
+    namespaces.
+  tags:
+  - swift-lang
+  - type
+  applies_when:
+    language: swift
+    constructs:
+    - namespace
+    - static-member
+    - static-method
+    - static-property
+    - nested-type
+    - struct
+    - class
+    - enum
+  source: conventions/swift.md#namespace-only-types
 - id: swift.public-concrete-type-construction
   tier: convention
   review_passes:
